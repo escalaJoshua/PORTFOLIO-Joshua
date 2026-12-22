@@ -85,6 +85,22 @@
         closeMobileMenu();
       }
     });
+
+    document.addEventListener('click', function (event) {
+      if (
+        !mobileMenu.hidden &&
+        header &&
+        !header.contains(event.target)
+      ) {
+        closeMobileMenu();
+      }
+    });
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 760 && !mobileMenu.hidden) {
+        closeMobileMenu();
+      }
+    });
   }
 
   // One-click email copy
@@ -246,8 +262,9 @@
   }
 
   // Active nav link indicator via IntersectionObserver
-  const navLinks = Array.from(document.querySelectorAll('.primary-nav .nav-link'));
-  const sections = navLinks
+  const navLinks = Array.from(document.querySelectorAll('.primary-nav .nav-link, .mobile-nav-link'));
+  const desktopNavLinks = Array.from(document.querySelectorAll('.primary-nav .nav-link'));
+  const sections = desktopNavLinks
     .map(function (link) {
       const href = link.getAttribute('href');
       return href && href.startsWith('#') ? document.querySelector(href) : null;

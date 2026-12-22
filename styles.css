@@ -86,6 +86,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 84px;
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -95,6 +96,7 @@ body {
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.65;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   transition: background-color 220ms ease, color 220ms ease;
@@ -301,8 +303,10 @@ button {
 
 .mobile-menu {
   border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
   background: var(--bg-surface);
   padding: 12px 0 18px;
+  box-shadow: var(--shadow-md);
 }
 
 .mobile-nav-list {
@@ -313,17 +317,25 @@ button {
 }
 
 .mobile-nav-link {
-  display: block;
-  padding: 10px 12px;
-  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 14px;
+  font-size: 0.96rem;
   font-weight: 500;
   color: var(--text-secondary);
   border-radius: var(--radius-sm);
+  transition: background-color var(--transition), color var(--transition);
 }
 
-.mobile-nav-link:hover {
+.mobile-nav-link:hover,
+.mobile-nav-link.is-active {
   background: var(--bg-tag);
   color: var(--text-primary);
+}
+
+.mobile-nav-link.is-active {
+  color: var(--accent-ink);
 }
 
 /* ==========================================================================
@@ -437,7 +449,7 @@ button {
 }
 
 .hero-title {
-  font-size: clamp(2.35rem, 4.8vw, 3.35rem);
+  font-size: clamp(2.05rem, 5.2vw, 3.35rem);
   font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.08;
@@ -1268,6 +1280,8 @@ button {
   align-items: center;
   gap: 5px;
   width: fit-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   font-size: 0.95rem;
   font-weight: 600;
   color: var(--text-primary);
@@ -1511,7 +1525,27 @@ button {
   }
 }
 
+@media (hover: none) {
+  .avatar-zoom-hint {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+}
+
 @media (max-width: 760px) {
+  html {
+    scroll-padding-top: 74px;
+  }
+
+  .header-inner {
+    height: 62px;
+  }
+
+  .icon-btn {
+    width: 42px;
+    height: 42px;
+  }
+
   .primary-nav,
   .header-cta {
     display: none;
@@ -1519,6 +1553,22 @@ button {
 
   .menu-toggle {
     display: inline-flex;
+  }
+
+  .hero {
+    padding: 44px 0 56px;
+  }
+
+  .section {
+    padding: 52px 0;
+  }
+
+  .section-title {
+    font-size: 1.35rem;
+  }
+
+  .lead-paragraph {
+    font-size: 1.04rem;
   }
 
   .project-modules,
@@ -1535,6 +1585,42 @@ button {
     padding: 22px;
   }
 
+  .experience-role,
+  .project-title,
+  .education-degree,
+  .contact-headline {
+    font-size: 1.18rem;
+  }
+
+  .scholarship-banner {
+    align-items: flex-start;
+    font-size: 0.87rem;
+  }
+
+  .certs-header {
+    align-items: stretch;
+  }
+
+  .cert-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+    width: 100%;
+  }
+
+  .cert-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-pill {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 7px 13px;
+    font-size: 0.8rem;
+  }
+
   .cert-item {
     flex-direction: column;
     align-items: flex-start;
@@ -1546,19 +1632,140 @@ button {
     width: 100%;
     justify-content: space-between;
   }
+
+  .cert-view-btn {
+    padding: 8px 14px;
+    font-size: 0.8rem;
+  }
+
+  .mini-copy-btn {
+    padding: 6px 12px;
+    font-size: 0.78rem;
+  }
+
+  .lightbox {
+    padding: 12px;
+  }
+
+  .lightbox-content,
+  .lightbox.is-wide .lightbox-content {
+    max-width: 96vw;
+    padding: 10px;
+  }
+
+  .lightbox-img {
+    max-height: 74dvh;
+  }
+
+  .lightbox-close {
+    top: 14px;
+    right: 14px;
+    width: 40px;
+    height: 40px;
+  }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 520px) {
   .container {
-    padding: 0 18px;
+    padding: 0 16px;
+  }
+
+  .hero {
+    padding: 36px 0 48px;
+  }
+
+  .section {
+    padding: 44px 0;
+  }
+
+  .status-badge {
+    border-radius: var(--radius-md);
+    font-size: 0.76rem;
+    padding: 7px 11px;
+    margin-bottom: 18px;
+    line-height: 1.45;
+  }
+
+  .hero-summary {
+    font-size: 0.96rem;
+    margin-bottom: 24px;
+  }
+
+  .hero-actions .btn,
+  .contact-actions .btn {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .hero-card {
+    padding: 18px;
+  }
+
+  .hero-profile {
+    gap: 14px;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+  }
+
+  .profile-avatar-frame {
+    width: 78px;
+    height: 78px;
+    border-radius: 14px;
+  }
+
+  .profile-avatar {
+    border-radius: 10px;
+  }
+
+  .profile-name {
+    font-size: 1rem;
+  }
+
+  .metrics-grid {
+    gap: 10px;
+  }
+
+  .metric-item {
+    padding: 12px;
+  }
+
+  .metric-value {
+    font-size: 1.45rem;
+  }
+
+  .experience-card,
+  .project-card,
+  .credential-card,
+  .contact-card {
+    padding: 18px;
+  }
+
+  .module-box,
+  .pillar-card,
+  .skill-group {
+    padding: 16px;
+  }
+
+  .detail-list li {
+    font-size: 0.92rem;
+  }
+
+  .toast {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero-profile {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .metrics-grid {
     grid-template-columns: 1fr;
-  }
-
-  .hero-actions .btn {
-    width: 100%;
   }
 }
 
